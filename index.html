@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Moe Pwint Phyu Phyu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cream: #FFF8E7;
+            --light-brown: #D2B48C;
+            --dark-brown: #5D4037;
+            --accent-tan: #f5f5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            /* This ensures EVERY element uses Quicksand */
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: var(--dark-brown);
+        }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: absolute;
+            z-index: -1;
+            background: var(--light-brown);
+            filter: blur(60px);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 10s infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(20px, 40px); }
+        }
+
+        /* Main Container */
+        .card-container {
+            position: relative;
+            width: 380px;
+            height: 550px;
+            perspective: 1000px;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 2px solid white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(93, 64, 55, 0.1);
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Profile Elements */
+        .img-container {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 1rem;
+            border: 4px solid white;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .profile-img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { 
+            font-family: 'Pacifico', cursive; 
+            font-size: 1.8rem; 
+            margin: 10px 0; 
+        }
+        
+        .tagline { 
+            font-size: 0.8rem; 
+            letter-spacing: 2px; 
+            color: var(--light-brown); 
+            margin-bottom: 20px; 
+            font-weight: 600;
+        }
+
+        /* Navigation Menu & Buttons */
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        /* Unified style for both Buttons and Links */
+        .btn {
+            background: white;
+            color: var(--dark-brown);
+            border: 2px solid var(--light-brown);
+            padding: 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none; /* Removes underline from links */
+            display: block; /* Makes links behave like full-width buttons */
+            transition: 0.3s;
+            line-height: 1;
+        }
+
+        .btn:hover {
+            background: var(--dark-brown);
+            color: white;
+            border-color: var(--dark-brown);
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--light-brown);
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Skills Pills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .skill-badge {
+            background: var(--light-brown);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="width: 300px; height: 300px; top: -50px; left: -50px;"></div>
+    <div class="blob" style="width: 250px; height: 250px; bottom: -50px; right: -50px; background: #E0C9A6;"></div>
+
+    <div class="card-container">
+        <div class="profile-card" id="main-card">
+            
+            <div id="home-view" class="content-section" style="display: block;">
+                <div class="img-container">
+                    <img src="mp.jpg" alt="Moe Pwint" class="profile-img">
+                </div>
+                <h1>Moe Pwint Phyu Phyu</h1>
+                <div class="tagline">DEVELOPER</div>
+                <p>Welcome to my cozy corner.</p>
+                
+                <div class="nav-menu">
+                    <button class="btn" onclick="showSection('about')">About Me</button>
+                    <button class="btn" onclick="showSection('skills')">My Skills</button>
+                    <a href="mailto:mpwintoo707@gmail.com" class="btn">Email Me</a>
+                    <a href="https://t.me/moepwintphyuphyu" target="_blank" class="btn">Telegram</a>
+                </div>
+            </div>
+
+            <div id="about-view" class="content-section">
+                <h2>About Me </h2>
+                <p>I am a developer currently working on minimalist designs and aesthetic user interfaces.</p>
+                
+                <button class="btn-back" onclick="showSection('home')">Go Back</button>
+            </div>
+
+            <div id="skills-view" class="content-section">
+                <h2>My Toolkit </h2>
+                <div class="skills-grid">
+                    <span class="skill-badge">HTML</span>
+                    <span class="skill-badge">CSS</span>
+                    <span class="skill-badge">JavaScript</span>
+                    <span class="skill-badge">UI Design</span>
+                    <span class="skill-badge">PHP</span>
+                </div>
+                <p style="margin-top: 20px;">I specialize in creating soft, user-friendly interfaces.</p>
+                <button class="btn-back" onclick="showSection('home')">Go Back</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show the selected section
+            const target = document.getElementById(sectionId + '-view');
+            if (target) {
+                target.style.display = 'block';
+            }
+
+            // Small interaction effect
+            const card = document.getElementById('main-card');
+            card.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
